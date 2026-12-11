@@ -164,6 +164,10 @@
 const STORE = {
   ios: "https://apps.apple.com/app/id6823217926",
   mac: "https://apps.apple.com/app/id6823217926?platform=mac",
+  // On a Mac, open the Mac App Store itself: with no country in the link it uses the account's own
+  // store. The web link above picks a country from the visitor's location, and the Mac App Store
+  // then refuses an account from another country ("Account Not In This Store").
+  macApp: "macappstore://apps.apple.com/app/id6823217926",
   android: "https://play.google.com/store/apps/details?id=com.massio.converto"
 };
 
@@ -269,7 +273,7 @@ const isAndroid = /android/i.test(ua);
 // iPadOS also reports "Macintosh"; only a real Mac has no touch screen.
 const isMac = /Macintosh/.test(ua) && navigator.maxTouchPoints <= 1;
 if (isAndroid && STORE.android) { android.classList.add("primary"); document.getElementById("stores").prepend(android); }
-else if (isMac) { mac.classList.add("primary"); document.getElementById("stores").prepend(mac); }
+else if (isMac) { mac.href = STORE.macApp; mac.classList.add("primary"); document.getElementById("stores").prepend(mac); }
 else ios.classList.add("primary");
 
 let lang = pickLang();

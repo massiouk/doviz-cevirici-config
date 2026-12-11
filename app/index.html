@@ -18,8 +18,8 @@
 <link rel="canonical" href="https://converto.massio.uk/">
 <style>body{font:16px -apple-system,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;background:#fafafa;color:#111}a{color:#f08a00}</style>
 <script>
-// Store links.
-var STORE = { ios: "https://apps.apple.com/app/id6823217926", mac: "https://apps.apple.com/app/id6823217926?platform=mac", android: "https://play.google.com/store/apps/details?id=com.massio.converto" };
+// Store links. Macs open the Mac App Store itself, which uses the account's own country.
+var STORE = { ios: "https://apps.apple.com/app/id6823217926", mac: "macappstore://apps.apple.com/app/id6823217926", android: "https://play.google.com/store/apps/details?id=com.massio.converto" };
 // iPhone/iPad go to the App Store, Macs to the Mac App Store, Android to Google Play; other
 // computers go to the home page. iPadOS also reports "Macintosh", so touch tells them apart.
 var ua = navigator.userAgent;
